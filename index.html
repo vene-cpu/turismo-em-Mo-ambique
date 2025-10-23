@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Turismo em Moçambique</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f9f9;
+            margin: 0;
+        }
+        header {
+            background-color: #009688;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #00695c;
+            overflow: hidden;
+        }
+        nav a {
+            float: left;
+            color: white;
+            text-decoration: none;
+            padding: 14px 16px;
+        }
+        nav a:hover {
+            background-color: #004d40;
+        }
+        .search-box {
+            float: right;
+            padding: 10px;
+        }
+        input[type="text"] {
+            padding: 6px;
+            border: none;
+            border-radius: 4px;
+        }
+        button {
+            padding: 6px 10px;
+            border: none;
+            background-color: #004d40;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #00332e;
+        }
+        main {
+            padding: 20px;
+        }
+        p {
+            text-align: justify;
+            line-height: 1.6;
+        }
+        img {
+            margin: 10px;
+            border-radius: 10px;
+        }
+        footer {
+            background-color: #009688;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+        mark {
+            background-color: yellow;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Turismo em Moçambique</h1>
+        <p>Descubra as belezas naturais e culturais do nosso país!</p>
+    </header>
+
+    <nav>
+        <a href="#praias">Praias</a>
+        <a href="#parques">Parques</a>
+        <a href="#cultura">Cultura</a>
+        <a href="#galeria">Galeria</a>
+
+        <div class="search-box">
+            <input type="text" id="pesquisa" placeholder="Pesquisar destino...">
+            <button onclick="procurarTexto()">Pesquisar</button>
+        </div>
+    </nav>
+
+    <main id="conteudo">
+        <section id="praias">
+            <h2>Praias</h2>
+            <p>
+                Moçambique possui algumas das praias mais bonitas de África, com águas cristalinas e areia branca.
+                Locais como Tofo, Bilene e Pemba são destinos perfeitos para quem procura relaxar e apreciar o mar.
+            </p>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Tofo_Beach_Mozambique.jpg" width="300">
+        </section>
+
+        <section id="parques">
+            <h2>Parques Naturais</h2>
+            <p>
+                O Parque Nacional da Gorongosa é um dos maiores símbolos do turismo ecológico do país.
+                Com uma biodiversidade incrível, é ideal para quem ama natureza e aventura.
+            </p>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Gorongosa_Lions.jpg" width="300">
+        </section>
+
+        <section id="cultura">
+            <h2>Cultura e Tradições</h2>
+            <p>
+                A cultura moçambicana é rica e diversa, com música, danças e gastronomia únicas.
+                Os visitantes podem conhecer tradições locais e experimentar pratos típicos como a matapa e o camarão grelhado.
+            </p>
+        </section>
+
+        <section id="galeria">
+            <h2>Galeria de Imagens</h2>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Maputo_skyline.jpg" width="250">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a1/Mozambique_Dhow.jpg" width="250">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Bazaruto_Islands.jpg" width="250">
+        </section>
+    </main>
+
+    <footer>
+        <p>Turismo em Moçambique</p>
+    </footer>
+
+    <script>
+        function procurarTexto() {
+            const termo = document.getElementById("pesquisa").value.toLowerCase();
+            const conteudo = document.getElementById("conteudo");
+            const texto = conteudo.innerHTML.replace(/<mark>/g, '').replace(/<\/mark>/g, '');
+            
+            if (termo.trim() === "") {
+                conteudo.innerHTML = texto;
+                return;
+            }
+
+            const regex = new RegExp(termo, "gi");
+            const novoTexto = texto.replace(regex, (match) => `<mark>${match}</mark>`);
+            conteudo.innerHTML = novoTexto;
+        }
+    </script>
+
+</body>
+</html>
